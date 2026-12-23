@@ -1,0 +1,74 @@
+/* CSS NỀN CHẠY THỬ — bản trích CHỈ ĐỌC từ styles/globals.css của web Cozy (ngày 23/12/2026), gồm đúng các lớp dùng chung mà tab Pháp luật cần
+   (.card .kpis .kpi .tw .badge .seg .pill .warnbox .note …). Web thật dùng globals.css của nó, KHÔNG dùng tệp này.
+   ĐỪNG sửa ở đây để đổi giao diện tab: sửa styles/phapluat.css (tệp đó mới được đồng bộ sang web). */
+*{box-sizing:border-box;margin:0}
+:root{--green:#14532d;--green2:#166534;--lite:#dcfce7;--bg:#f6f7f4;--ink:#1f2937;--mut:#6b7280;--bd:#e5e7eb;--acc:#d97706;--red:#dc2626}
+html,body{font:14px/1.5 -apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:inherit}
+.app{display:flex;min-height:100vh}
+main{flex:1;padding:16px 20px;min-width:0}
+.topbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:19px;margin-right:auto}
+select,input{padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:#fff;font-size:13px;color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--bd);border-radius:8px;overflow:hidden}
+.seg button{border:none;background:#fff;padding:7px 12px;font-size:12.5px;cursor:pointer}
+.seg button.on{background:var(--green2);color:#fff}
+.badge{font-size:11px;background:#fff;border:1px solid var(--bd);border-radius:999px;padding:5px 10px;color:var(--mut)}
+.badge:empty{display:none}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:9px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:11px 13px}
+.kpi .lb{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.3px}
+.kpi .v{font-size:18.5px;font-weight:800;color:var(--green2);margin-top:2px;font-variant-numeric:tabular-nums}
+.kpi .sub{font-size:10.5px;color:var(--mut)}
+.kpi.warn .v{color:var(--acc)}
+.kpi.bad .v{color:var(--red)}
+.kpi.bad{border-color:#fecaca;background:#fff7f7}
+.card{background:#fff;border:1px solid var(--bd);border-radius:10px;padding:13px;margin-bottom:11px;min-width:0}
+.card h3{font-size:13.5px;margin-bottom:8px;color:var(--green2)}
+.card h3 small{color:var(--mut);font-weight:400}
+.tw{overflow:auto}
+.kho .tw{max-height:min(680px,72vh);max-height:min(680px,72dvh);scroll-padding-top:64px}
+.kho thead th{z-index:2;border-bottom:0;box-shadow:inset 0 -2px 0 var(--lite)}
+@media print{
+  .kho .tw{max-height:none;overflow:visible}
+}
+table{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap}
+th{position:sticky;top:0;background:#f0fdf4;color:var(--green2);text-align:left;padding:6px 9px;border-bottom:2px solid var(--lite);z-index:1}
+td{padding:5px 9px;border-bottom:1px solid #f3f4f6}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+td.dai{white-space:normal;min-width:180px;max-width:340px}
+td.dai>details{margin-top:2px}
+td.dai>details>summary{cursor:pointer;color:var(--mut);font-size:11.5px;list-style:none;display:inline-block}
+td.dai>details>summary::-webkit-details-marker{display:none}
+td.dai>details>summary::before{content:'\25B8 ';font-size:9px}
+td.dai>details[open]>summary::before{content:'\25BE '}
+td.dai>details>div{color:var(--mut);font-size:11.5px;line-height:1.5;margin-top:3px;white-space:pre-wrap}
+.note{font-size:11.5px;color:var(--mut);margin-top:8px}
+.warnbox{background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:9px 13px;
+  font-size:12.5px;color:#92400e;margin-bottom:10px;line-height:1.6}
+.warnbox b{color:#b45309}
+.pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.3px;padding:1px 6px;
+  border-radius:999px;text-transform:uppercase;background:#e5e7eb;color:#4b5563}
+.pill.ok{background:#dcfce7;color:#15803d}
+.kpi.warn .v{color:var(--acc)}
+.lvstbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.thanhchip{display:flex;align-items:center;gap:10px}
+.thanhchip>.lvstbar{flex:1 1 auto;min-width:0}
+.thanhchip>.thanhchip-phai{flex:0 0 auto}
+@media(max-width:680px){
+  select,input,textarea{font-size:16px;padding:9px 11px}
+  .app{flex-direction:column}
+  main{padding:10px}
+  h1{font-size:16px}
+  .topbar{gap:6px}
+  .topbar select{flex:1 1 100%;width:100%;min-width:0}
+  .topbar .seg{display:flex;width:100%}
+  .topbar .seg button{flex:1}
+  table{font-size:11.5px}
+  td,th{padding:4px 7px}
+  .lvstbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .lvstbar::-webkit-scrollbar{display:none}
+  .lvstbar>button{flex:0 0 auto;white-space:nowrap}
+  .thanhchip{flex-direction:column;align-items:stretch;gap:0}
+  .thanhchip>.thanhchip-phai{margin-top:7px}
+}

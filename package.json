@@ -1,0 +1,24 @@
+{
+  "name": "cozy-phapluat",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tab ⚖️ Pháp luật của web Cozy, tách riêng để Dev chỉ sửa được phần này. Bản chạy thử; web Cozy là nơi chạy thật.",
+  "scripts": {
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "kiem": "npm run kiem-phapluat && npm run kiem-quet-phap-luat && npm run kiem-ky-tu",
+    "kiem-phapluat": "node lib/phapluat/test.mjs && node lib/phapluat/maychu/test.mjs",
+    "kiem-quet-phap-luat": "node worker-mac/test-quet-phap-luat.mjs",
+    "kiem-ky-tu": "node scripts/kiem-ky-tu-la.js"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^8.4.0",
+    "next": "14.2.15",
+    "next-auth": "^4.24.11",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

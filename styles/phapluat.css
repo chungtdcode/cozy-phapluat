@@ -1,0 +1,138 @@
+/* ═══ Tab ⚖️ Pháp luật (phapluat) — mọi lớp nằm dưới .pl ═══
+   Gốc là <div className="pl"> trong lib/phapluat/PhapLuatPanel.js. Lớp riêng của tab có tiền tố pl-; dùng lại .card .kpis .kpi .tw
+   .badge .lvstbar .thanhchip .seg .pill .warnbox .note có sẵn ở CSS nền của web (web: styles/globals.css; kho cozy-phapluat:
+   styles/host-base.css, bản trích chỉ đọc). Màu trạng thái cần thêm → biến CỤC BỘ trên .pl (không đụng :root, tab khác không đổi màu). */
+.pl{--pl-cam-chu:#c2410c;--pl-cam-nen:#fff7ed;--pl-cam-vien:#fdba74;--pl-do-chu:#b91c1c;--pl-do-nen:#fef2f2;
+  --pl-vang-chu:#854d0e;--pl-vang-nen:#fefce8;--pl-vang-vien:#fde047;--pl-tt-chu:#075985;--pl-tt-nen:#f0f9ff;--pl-tt-vien:#bae6fd;
+  --pl-xanh-nen:#f0fdf4;--pl-xam-nen:#f3f4f6;--pl-mint:#86efac}
+.pl .pl-cho{color:var(--mut);font-size:13px}
+.pl .pl-nguon{margin:-4px 0 10px}
+.pl .c-cam{color:var(--pl-cam-chu)}.pl .c-tt{color:var(--pl-tt-chu)}.pl .c-mut{color:var(--mut)}
+.pl .pl-ma{font-variant-numeric:tabular-nums;font-weight:700}
+.pl .pl-phu{display:block;font-size:11px;color:var(--mut);font-weight:400;white-space:normal;line-height:1.45}
+.pl .pl-phu.c-cam{color:var(--pl-cam-chu)}.pl .pl-phu.c-tt{color:var(--pl-tt-chu)}
+.pl .pl-phu.pl-in{display:inline;margin-left:6px}
+/* Nội dung chính (tóm tắt ngắn của văn bản) trong bảng Đang hiệu lực: nằm giữa tiêu đề và ghi chú sửa đổi của AI */
+.pl .pl-nd{margin:5px 0 4px;padding:6px 10px 7px;border-left:3px solid var(--pl-mint);background:var(--pl-xanh-nen);border-radius:0 6px 6px 0;font-weight:400}
+.pl .pl-nd-nhan{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--green2);margin-bottom:2px}
+.pl .pl-nd .pl-ds{margin:0;padding-left:16px;gap:3px;font-size:12.5px;line-height:1.5}
+/* Cột trích yếu của bảng Đang hiệu lực: màn rộng thì nới để các ý tóm tắt không bị bẻ thành cột hẹp quá cao; điện thoại giữ như cũ (bảng cuộn ngang trong .tw) */
+@media (min-width:900px){.pl td.dai.rong.pl-tt-cot{min-width:320px;max-width:560px}}
+@media (min-width:1600px){.pl td.dai.rong.pl-tt-cot{min-width:440px}}
+.pl .pl-doan{font-size:13px;line-height:1.6;margin-bottom:8px}
+.pl .pl-lnks{display:flex;flex-direction:column;gap:2px;font-size:12.5px}
+.pl .pl-lnk{color:var(--green2);font-weight:600;text-decoration:underline dotted;text-underline-offset:2px}
+.pl .pl-lnk:hover{color:var(--green)}
+
+/* Nút + chip: cùng công thức .km-nut */
+.pl .pl-nut{padding:5px 12px;border:1px solid var(--bd);border-radius:7px;background:#fff;cursor:pointer;font:inherit;font-size:13px;color:var(--ink);line-height:1.5;white-space:nowrap}
+.pl .pl-nut.nho{padding:3px 9px;font-size:12px}
+.pl .pl-nut small{margin-left:5px;font-size:11px;font-weight:600;color:var(--mut)}
+.pl .pl-nut:hover:not(.on){background:var(--pl-xanh-nen)}
+.pl .pl-nut.on{background:var(--lite);font-weight:700;border-color:var(--pl-mint)}
+.pl .pl-dau .seg{margin-right:6px}
+.pl .pl-chip-hang{margin-bottom:9px}
+.pl .pl-chude{margin-bottom:11px}
+
+/* Pill màu (đỏ/cam/vàng/xanh dương) — .pill gốc chỉ có xám + xanh lá */
+.pl .pill{margin-right:4px}
+.pl .pill.pl-nt{text-transform:none;letter-spacing:0;font-size:11px;font-weight:700}
+.pl .pill.pl-cam{background:var(--pl-cam-nen);color:var(--pl-cam-chu);box-shadow:inset 0 0 0 1px var(--pl-cam-vien)}
+.pl .pill.pl-vang{background:var(--pl-vang-nen);color:var(--pl-vang-chu);box-shadow:inset 0 0 0 1px var(--pl-vang-vien)}
+.pl .pill.pl-tt{background:var(--pl-tt-nen);color:var(--pl-tt-chu);box-shadow:inset 0 0 0 1px var(--pl-tt-vien)}
+.pl .pill.pl-xam{background:var(--pl-xam-nen);color:#4b5563}
+.pl .pl-muc{display:inline-flex;align-items:center;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pl .m-do{background:var(--pl-do-nen);color:var(--pl-do-chu)}.pl .m-cam{background:var(--pl-cam-nen);color:var(--pl-cam-chu)}
+.pl .m-vang{background:var(--pl-vang-nen);color:var(--pl-vang-chu)}.pl .m-tt{background:var(--pl-tt-nen);color:var(--pl-tt-chu)}
+
+/* Ô "Mức cao": mỗi số văn bản là một nút mở phiếu phân tích (trước đây ô trông bấm được mà không bấm được).
+   Số văn bản ở dòng trên (không bẻ), mảng + mũi tên ở dòng dưới: vừa cả ô hẹp nhất (~150px) lẫn điện thoại. */
+.pl .pl-so-bam{display:block;width:100%;margin-top:6px;padding:5px 7px;border:1px solid #fecaca;border-radius:7px;background:#fff;cursor:pointer;font:inherit;font-size:12px;font-weight:700;color:var(--pl-do-chu);text-align:left;line-height:1.35;white-space:nowrap}
+.pl .pl-so-bam small{display:block;font-size:10.5px;font-weight:600;color:var(--mut)}
+.pl .pl-so-bam small::after{content:' ›';font-size:13px}
+.pl .pl-so-bam:hover{background:var(--pl-do-nen);border-color:#f87171}
+.pl .pl-loc label.pl-loc-ghi{align-items:flex-start}
+.pl .pl-loc label.pl-loc-ghi input{margin-top:3px}
+
+/* Ô KPI mốc: bấm mở bản gốc */
+.pl a.pl-kpi-a{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.pl a.pl-kpi-a:hover{background:var(--pl-xanh-nen)}
+.pl .kpi .sub{font-size:11px;line-height:1.45;margin-top:2px}
+.pl .kpi .sub b{color:var(--ink);font-weight:600}
+.pl .pl-mo{margin-top:auto;padding-top:4px;align-self:flex-end;font-size:11px;font-weight:600;color:var(--green2)}
+
+/* Lọc + bảng */
+.pl .pl-loc{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:9px;font-size:12.5px}
+.pl .pl-loc label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.pl .pl-loc input[type=search]{flex:1 1 220px;min-width:0;max-width:360px}
+.pl .pl-dem{font-size:11.5px;color:var(--mut);margin-left:auto}
+.pl td.dai.rong{min-width:260px;max-width:520px}
+.pl tr.pl-nhom td{background:var(--pl-xam-nen);font-size:12px;font-weight:700;white-space:normal}
+.pl tr.pl-canh td{background:var(--pl-cam-nen)}
+.pl tr.pl-click{cursor:pointer}.pl tr.pl-click:hover td{background:var(--pl-xanh-nen)}
+.pl .pl-cao{max-height:min(560px,70vh)}
+.pl .pl-loai>summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--green2)}
+.pl .pl-loai>summary small{color:var(--mut);font-weight:400;margin-left:6px}
+.pl .pl-loai[open]>summary{margin-bottom:8px}
+.pl .pl-dg{background:var(--pl-xam-nen);border-radius:7px;padding:7px 10px;font-size:12px;line-height:1.55;white-space:pre-wrap;word-break:break-word;margin-top:4px}
+.pl .pl-tukhoa{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+
+/* Ngăn phân tích: phủ nền mờ, bấm ra ngoài hoặc Esc để đóng */
+.pl .pl-ngan-vo{position:fixed;inset:0;z-index:80;display:flex;justify-content:flex-end}
+.pl .pl-phu-nen{position:absolute;inset:0;background:rgba(17,24,39,.35)}
+.pl .pl-ngan{position:relative;width:min(700px,100%);height:100%;overflow:auto;background:var(--bg);padding:0 16px 24px;box-shadow:-8px 0 24px rgba(17,24,39,.18)}
+.pl .pl-ngan-dau{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 -16px 10px;padding:12px 16px 10px;position:sticky;top:0;z-index:3;background:var(--bg);border-bottom:1px solid var(--bd)}
+.pl .pl-ngan-dau h2{font-size:16px;margin-right:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pl .pl-kv{display:grid;grid-template-columns:minmax(0,9rem) 1fr;gap:5px 14px;font-size:12.5px}
+.pl .pl-kv dt{color:var(--mut)}.pl .pl-kv dd{margin:0;word-break:break-word}
+.pl .pl-ds{padding-left:18px;display:grid;gap:5px;font-size:13px;line-height:1.55}
+.pl .pl-cach{margin-top:9px}
+/* Hồ sơ ECO (HoSoEco.js): danh sách nhãn / nội dung, thoáng hơn .pl-kv gốc vì mỗi mục có nguồn và ghi chú cần xác nhận */
+.pl .pl-hs{gap:12px 16px}.pl .pl-hs dt{color:var(--ink);font-weight:600}
+/* Khối "Áp dụng cho ECO" (ApDungEco.js): tiêu đề con của danh sách việc theo hệ thống */
+.pl .pl-eco h4.pl-con{font-size:13px;font-weight:700;margin:12px 0 6px;color:var(--ink)}
+/* "Rủi ro và mức phạt" trong ngăn phiếu: mỗi rủi ro một khối xếp dọc (nhãn mức + xác minh, rủi ro, hậu quả, căn cứ) thay cho bảng, để vừa cả khổ điện thoại */
+.pl .pl-rr{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.pl .pl-rr li{border-top:1px solid var(--bd);padding-top:12px}
+.pl .pl-rr li:first-child{border-top:0;padding-top:0}
+.pl .pl-rr-dau{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.pl .pl-rr .pl-doan{margin-bottom:4px}
+.pl .warnbox .pl-ds{margin-top:3px;font-size:12.5px}
+/* Lưu thật (luuThat.js): ô giao việc dưới từng việc, khối Duyệt, bảng Việc cần làm */
+.pl .pl-viecs{gap:14px}
+.pl .pl-viec-dk{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:flex-end;margin-top:6px}
+.pl .pl-viec-dk label{display:flex;flex-direction:column;gap:2px;font-size:11px;color:var(--mut);min-width:0}
+.pl .pl-viec-dk input,.pl .pl-viec-dk select{font-size:12.5px;padding:4px 7px;border-radius:6px;min-width:0}
+.pl .pl-viec-dk input[type=text]{width:11.5rem;max-width:100%}
+.pl .pl-viec-ghi{font-size:11px;color:var(--mut);align-self:center;line-height:1.4}
+.pl .pl-viec-ghi.loi{color:var(--pl-do-chu);font-weight:600}
+.pl .pl-viec-dk.gon{flex-direction:column;align-items:stretch;gap:4px;margin-top:0}
+.pl .pl-viec-dk.gon label{position:relative}
+.pl .pl-viec-dk.gon label span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pl .pl-viec-dk.gon input[type=text]{width:100%}
+.pl select.pl-tt-dang{background:var(--pl-vang-nen);border-color:var(--pl-vang-vien);color:var(--pl-vang-chu)}
+.pl select.pl-tt-xong{background:var(--pl-xanh-nen);border-color:var(--pl-mint);color:var(--green2)}
+.pl select.pl-tt-khong{background:var(--pl-xam-nen);color:#4b5563}
+.pl .pl-ghichu{margin-top:12px;list-style:none;padding-left:0;font-size:12.5px;color:var(--mut)}
+.pl .pl-duyet-nut{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pl .pl-loc select{padding:4px 7px;font-size:12.5px;border-radius:6px}
+.pl .pl-loc label select{margin-left:2px}
+.pl td.n{white-space:nowrap}
+/* Chủ đề dạng 5 phần (PhapLuatTab: ChuDeDayDu, BangXepLoai): checklist chứng từ có ô vuông trống, bảng cách xếp loại cách bảng quy định một khoảng */
+.pl .pl-ct{list-style:none;padding-left:0}
+.pl .pl-ct li{position:relative;padding-left:22px}
+.pl .pl-ct li::before{content:"";position:absolute;left:2px;top:.32em;width:12px;height:12px;border:1.5px solid var(--mut);border-radius:3px}
+.pl .pl-xl{margin-bottom:14px}
+
+@media(max-width:680px){
+  .pl .pl-dau{flex-direction:column;align-items:stretch;gap:7px}
+  .pl .pl-dau .lvstbar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .pl .pl-dau .lvstbar::-webkit-scrollbar{display:none}
+  .pl .pl-dau .lvstbar>*{flex:0 0 auto}
+  .pl .pl-loc input[type=search]{max-width:none}
+  .pl .pl-dem{margin-left:0;flex-basis:100%}
+  .pl .pl-kv{grid-template-columns:1fr;gap:1px}
+  .pl .pl-kv dd{margin-bottom:6px}
+  .pl .pl-cao{max-height:none}
+}
+@media (prefers-reduced-motion:reduce){.pl *{animation:none!important;transition:none!important}}

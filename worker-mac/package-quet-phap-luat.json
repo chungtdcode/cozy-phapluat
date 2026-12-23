@@ -1,0 +1,14 @@
+{
+  "name": "cozy-quet-phap-luat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Máy quét văn bản pháp luật mới cho tab Pháp luật: mỗi sáng đọc sitemap và trang văn bản của vbpl.vn (Bộ Tư pháp), lọc theo từ khoá, báo cáo lên kho tệp — curl + node, không AI, không BigQuery, 0đ",
+  "scripts": {
+    "chay": "node quet-phap-luat.mjs",
+    "thu": "node quet-phap-luat.mjs --toi-da-trang=3 --ra=ket-qua-thu.json"
+  },
+  "dependencies": {
+    "@google-cloud/storage": "^8.4.0"
+  }
+}

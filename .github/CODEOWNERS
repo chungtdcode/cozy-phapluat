@@ -1,0 +1,16 @@
+# Người DUYỆT BẮT BUỘC cho mọi thay đổi trong kho này (chủ kho).
+# Dev gửi PR; không có lượt duyệt của chủ kho thì không gộp được (nhánh main đã bật «cần duyệt của chủ mã»).
+*                                       @ChungTranDuc
+
+# Những chỗ nhạy cảm — đã nằm trong dòng trên, ghi riêng để người đọc thấy chúng KHÔNG được sửa lặng lẽ:
+/.github/                               @ChungTranDuc
+/lib/phapluat/maychu/cong.mjs           @ChungTranDuc
+/pages/api/                             @ChungTranDuc
+/worker-mac/                            @ChungTranDuc
+/package.json                           @ChungTranDuc
+/package-lock.json                      @ChungTranDuc
+/lib/guard.js                           @ChungTranDuc
+/lib/htkd/                              @ChungTranDuc
+/lib/kmhd/                              @ChungTranDuc
+/.gitignore                             @ChungTranDuc
+/.gitattributes                         @ChungTranDuc

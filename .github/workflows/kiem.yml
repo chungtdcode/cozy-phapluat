@@ -1,0 +1,32 @@
+name: kiem
+
+# Bộ kiểm tự động: chạy trên mọi PR và mỗi lần gộp vào main.
+# Không dùng bí mật nào. Chỉ có quyền ĐỌC mã (GITHUB_TOKEN chỉ đọc).
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kiem-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kiem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Cài thư viện đúng như tệp khoá
+        run: npm ci
+      - name: Bộ kiểm (tab, máy chủ của tab, máy quét, ký tự lạ)
+        run: npm run kiem
+      - name: Biên dịch thử
+        run: npm run build

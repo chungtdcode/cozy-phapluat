@@ -1,0 +1,27 @@
+# deps + build
+/node_modules
+/.next
+/out
+/build
+
+# BÍ MẬT — KHÔNG BAO GIỜ commit
+.env
+.env.local
+.env*.local
+*.json.key
+*-service-account*.json
+sa.json
+.vercel
+
+# dữ liệu mẫu cá nhân của Dev (thư mục dev-data/ chỉ giữ README)
+/dev-data/*
+!/dev-data/README.md
+
+# danh sách dấu hiệu NỘI BỘ thật chỉ có ở web Cozy (chính danh sách đó là thông tin nội bộ) — bản mẫu noi-bo-cam.mau.json thì được commit
+/lib/phapluat/maychu/noi-bo-cam.json
+
+# hệ điều hành / nhật ký
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*

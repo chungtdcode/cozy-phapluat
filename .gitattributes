@@ -1,0 +1,6 @@
+# Cùng luật với web Cozy: tệp chạy trên Mac (launchd) phải là LF, CRLF làm hỏng dòng #! (bộ kiểm có soát điều này).
+# Mọi tệp chữ lưu trong kho ở dạng LF (giống web Cozy) để bản chép sang web không bị lệch từng dòng.
+* text=auto eol=lf
+*.sh text eol=lf
+*.mjs text eol=lf
+*.js text eol=lf
